@@ -1,4 +1,4 @@
-const CACHE = 'tests-asir-20261202-final-271-v1';
+const CACHE = 'tests-asir-20261209-sad-124-v1';
 const HOME = new URL('./index.html', self.registration.scope).href;
 const ASSETS = ['./manifest.webmanifest','./icon-192.png','./icon-512.png'];
 self.addEventListener('install', event => {
