@@ -1,4 +1,4 @@
-const CACHE = 'tests-asir-20261209-sad-124-v1';
+const CACHE = 'tests-asir-20261213-aso135-v216';
 const HOME = new URL('./index.html', self.registration.scope).href;
 const ASSETS = ['./manifest.webmanifest','./icon-192.png','./icon-512.png'];
 self.addEventListener('install', event => {
@@ -11,7 +11,11 @@ self.addEventListener('install', event => {
     await self.skipWaiting();
   })());
 });
-self.addEventListener('activate', event => event.waitUntil(self.clients.claim()));
+self.addEventListener('activate', event => event.waitUntil((async () => {
+  const keys = await caches.keys();
+  await Promise.all(keys.filter(key => key.startsWith('tests-asir-') && key !== CACHE).map(key => caches.delete(key)));
+  await self.clients.claim();
+})()));
 self.addEventListener('fetch', event => {
   const req = event.request;
   if (req.method !== 'GET' || !req.url.startsWith(self.registration.scope)) return;
